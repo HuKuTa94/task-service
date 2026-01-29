@@ -1,0 +1,109 @@
+package github.com.hukuta94.tasks
+
+import com.tngtech.archunit.core.domain.JavaClasses
+import com.tngtech.archunit.core.importer.ClassFileImporter
+import com.tngtech.archunit.core.importer.ImportOption
+import com.tngtech.archunit.lang.syntax.ArchRuleDefinition
+import com.tngtech.archunit.lang.syntax.elements.GivenClasses
+import kotlin.reflect.KClass
+
+fun <T> self(): Set<T> = emptySet()
+
+fun <T> packages(vararg packages: T): Collection<T> = setOf(*packages)
+
+fun classes(vararg classes: KClass<*>): Collection<KClass<*>> = setOf(*classes)
+
+fun String.classes(): JavaClasses = ClassFileImporter()
+    .withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS)
+    .importPackages(this)
+
+infix fun String.onlyContains(clazz: KClass<*>) {
+    this.onlyContains(classes(clazz))
+}
+
+infix fun String.onlyContains(classes: Collection<KClass<*>>) {
+    val javaClasses = classes.map { it.java }
+    val importedClasses = this.classes()
+
+    if (javaClasses.isEmpty()) return
+
+    val base = ArchRuleDefinition.classes()
+        .that().resideInAnyPackage(this)
+        .and().areNotEnums()
+        .and().areNotMemberClasses()
+        .should()
+
+    var rule = base.beAssignableTo(javaClasses.first())
+
+    for (clazz in javaClasses.drop(1)) {
+        rule = rule.orShould().beAssignableTo(clazz)
+    }
+
+    rule.check(importedClasses)
+}
+
+infix fun String.onlyDependsOn(shouldDependOn: String) {
+    this.onlyDependsOn(packages(shouldDependOn))
+}
+
+infix fun String.onlyDependsOn(shouldDependOn: Collection<String>) {
+    val allowedPackages = mutableSetOf(this)
+
+    shouldDependOn.forEach { currentPackage ->
+        ALL_PROJECT_PACKAGES[currentPackage]?.let { nestingPackages ->
+            allowedPackages.addAll(nestingPackages)
+        }
+    }
+
+    val shouldNotDependOn = ALL_PROJECT_PACKAGES.values
+        .flatten()
+        .filterNot {
+            val isParentPackage = it.contains(APPLICATION_LAYER_PACKAGE) || it.contains(DOMAIN_LAYER_PACKAGE)
+            allowedPackages.contains(it) || shouldDependOn.contains(it) || isParentPackage
+        }
+
+    val canDependOnFrameworkPackages = !this.contains(CORE_DOMAIN)
+    val frameworkPackages = if (canDependOnFrameworkPackages) { FRAMEWORK_PACKAGES } else { arrayOf() }
+
+    val importedClasses = this.classes()
+
+    // Check allowed dependencies
+    checkDependencies(
+        fromPackage = this,
+        toPackages =
+            shouldDependOn.toTypedArray() +
+            PROGRAMMING_LANGUAGE_PACKAGES +
+            frameworkPackages,
+        givenClasses = ArchRuleDefinition.classes(),
+        importedClasses = importedClasses,
+    )
+
+    // Check forbidden dependencies
+    checkDependencies(
+        fromPackage = this,
+        toPackages = shouldNotDependOn.toTypedArray(),
+        givenClasses = ArchRuleDefinition.noClasses(),
+        importedClasses = importedClasses,
+    )
+}
+
+@Suppress(
+    "SpreadOperator",
+    "Reason: ArchUnit requires spread operator"
+)
+private fun checkDependencies(
+    fromPackage: String,
+    toPackages: Array<String>,
+    givenClasses: GivenClasses,
+    importedClasses: JavaClasses,
+) {
+    givenClasses
+        .that().resideInAnyPackage(fromPackage)
+        .and().areNotEnums()
+        .and().areNotMemberClasses()
+        .and().areNotAnonymousClasses()
+        .should().dependOnClassesThat()
+        .resideInAnyPackage(*toPackages)
+        .allowEmptyShould(true)
+        .check(importedClasses)
+}

@@ -1,0 +1,38 @@
+package github.com.hukuta94.tasks.core.application.port.repository.domain
+
+import github.com.hukuta94.tasks.core.domain.AggregateRoot
+import java.util.concurrent.ConcurrentHashMap
+
+abstract class AggregateRepositoryFake<AGGREGATE : AggregateRoot<ID>, ID> : AggregateRepositoryPort<AGGREGATE, ID> {
+
+    protected val storage = ConcurrentHashMap<ID, AGGREGATE>()
+
+    override fun add(aggregate: AGGREGATE) {
+        storage[aggregate.id] = aggregate
+    }
+
+    override fun update(aggregate: AGGREGATE) {
+        storage[aggregate.id] = aggregate
+    }
+
+    override fun update(aggregates: Collection<AGGREGATE>) {
+        aggregates.forEach { aggregate -> update(aggregate) }
+    }
+
+    override fun getById(id: ID): AGGREGATE {
+        return storage[id] ?: error("The courier with id=$id is not found")
+    }
+
+    override fun existsById(id: ID): Boolean {
+        return storage.containsKey(id)
+    }
+
+    fun addAll(aggregates: Collection<AGGREGATE>) {
+        aggregates.forEach { add(it) }
+    }
+
+    /**
+     * Remove all stored aggregates in fake repository
+     */
+    fun clear() = storage.clear()
+}
