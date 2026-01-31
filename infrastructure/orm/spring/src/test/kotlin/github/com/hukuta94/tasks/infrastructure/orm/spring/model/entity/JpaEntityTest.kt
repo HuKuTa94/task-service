@@ -1,10 +1,11 @@
 package github.com.hukuta94.tasks.infrastructure.orm.spring.model.entity
 
 import github.com.hukuta94.tasks.core.domain.AggregateRoot
+import github.com.hukuta94.tasks.core.domain.ValueObject
 import io.kotest.assertions.assertSoftly
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
-import java.util.*
+import java.util.UUID
 import kotlin.reflect.KClass
 import kotlin.test.assertFailsWith
 
@@ -14,7 +15,7 @@ class JpaEntityTest : StringSpec({
         // Given
         val jpaEntity = JpaEntityFake(
             domainAggregateClass = DomainAggregateFake::class,
-            id = UUID.randomUUID(),
+            id = JpaEntityId(),
             publicField = "Public string field",
             readOnlyField = 12345L,
         )
@@ -34,7 +35,7 @@ class JpaEntityTest : StringSpec({
         // Given
         val jpaEntity = JpaEntityFake(
             domainAggregateClass = DomainAggregateFake::class,
-            id = UUID.randomUUID(),
+            id = JpaEntityId(),
             publicField = "Public string field",
             readOnlyField = null,
         )
@@ -106,9 +107,9 @@ class JpaEntityTest : StringSpec({
     }
 
     class DomainAggregateFake(
-        override val id: UUID,
+        override val id: JpaEntityId,
         val publicField: String,
-    ) : AggregateRoot<UUID>() {
+    ) : AggregateRoot<JpaEntityId>() {
         var readOnlyField: Long? = null
             private set
 
@@ -123,7 +124,7 @@ class JpaEntityTest : StringSpec({
 
     class JpaEntityFake(
         override val domainAggregateClass: KClass<DomainAggregateFake>,
-        var id: UUID,
+        var id: JpaEntityId,
         var publicField: String,
         var readOnlyField: Long? = null,
     ) : JpaEntity<DomainAggregateFake>() {
@@ -135,4 +136,6 @@ class JpaEntityTest : StringSpec({
             private const val STATIC_FIELD_MUST_BE_EXCLUDED_FROM_MAPPING = 1
         }
     }
+
+    data class JpaEntityId(val value: UUID = UUID.randomUUID()) : ValueObject
 }

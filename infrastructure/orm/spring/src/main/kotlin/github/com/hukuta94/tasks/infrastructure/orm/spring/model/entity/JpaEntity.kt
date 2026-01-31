@@ -1,6 +1,6 @@
 package github.com.hukuta94.tasks.infrastructure.orm.spring.model.entity
 
-import github.com.hukuta94.tasks.core.domain.AggregateRoot
+import github.com.hukuta94.tasks.core.domain.Entity
 import java.lang.reflect.Field
 import java.lang.reflect.Modifier
 import kotlin.reflect.KClass
@@ -9,7 +9,7 @@ import kotlin.reflect.full.primaryConstructor
 /**
  * Basic abstract JPA entity class with basic logic of conversion JPA entity to domain aggregate
  */
-abstract class JpaEntity<DOMAIN_AGGREGATE : AggregateRoot<*>> {
+abstract class JpaEntity<DOMAIN_AGGREGATE : Entity<*>> {
 
     /**
      * This information is needed in basic conversion function toDomain()
@@ -59,7 +59,7 @@ abstract class JpaEntity<DOMAIN_AGGREGATE : AggregateRoot<*>> {
         return constructor.call(*arguments)
     }
 
-    private fun <DOMAIN_AGGREGATE : AggregateRoot<*>> mapJpaEntityFieldsToDomainAggregate(
+    private fun <DOMAIN_AGGREGATE : Entity<*>> mapJpaEntityFieldsToDomainAggregate(
         domainAggregateInstance: DOMAIN_AGGREGATE,
         jpaEntityFields: Map<String, Field>
     ) {
@@ -103,7 +103,7 @@ abstract class JpaEntity<DOMAIN_AGGREGATE : AggregateRoot<*>> {
             }
     }
 
-    private fun AggregateRoot<*>.mapJpaEntityFieldToDomainField(jpaEntityField: Field, domainField: Field) {
+    private fun Entity<*>.mapJpaEntityFieldToDomainField(jpaEntityField: Field, domainField: Field) {
         domainField.isAccessible = true
         domainField.set(
             this,

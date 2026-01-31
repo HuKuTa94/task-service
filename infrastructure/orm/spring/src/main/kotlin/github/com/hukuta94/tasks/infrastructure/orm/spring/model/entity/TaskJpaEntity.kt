@@ -1,6 +1,7 @@
 package github.com.hukuta94.tasks.infrastructure.orm.spring.model.entity
 
 import github.com.hukuta94.tasks.core.domain.team.Task
+import github.com.hukuta94.tasks.core.domain.team.TeamId
 import github.com.hukuta94.tasks.infrastructure.orm.commons.Tasks
 import jakarta.persistence.Column
 import jakarta.persistence.Entity
@@ -35,11 +36,10 @@ class TaskJpaEntity : JpaEntity<Task>() {
 
     companion object {
         fun fromDomain(domain: Task) = TaskJpaEntity().apply {
-            id = domain.id
-            name = domain.name
-            description = domain.description
-            priority = domain.priority
-            teamId = domain.teamId
+            id = domain.id.value
+            name = domain.name.value
+            description = domain.description.value
+            priority = domain.priority.value
         }
     }
 }
