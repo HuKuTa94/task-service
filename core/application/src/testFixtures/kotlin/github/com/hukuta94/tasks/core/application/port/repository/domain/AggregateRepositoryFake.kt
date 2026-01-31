@@ -1,9 +1,10 @@
 package github.com.hukuta94.tasks.core.application.port.repository.domain
 
 import github.com.hukuta94.tasks.core.domain.AggregateRoot
+import github.com.hukuta94.tasks.core.domain.ValueObject
 import java.util.concurrent.ConcurrentHashMap
 
-abstract class AggregateRepositoryFake<AGGREGATE : AggregateRoot<ID>, ID> : AggregateRepositoryPort<AGGREGATE, ID> {
+abstract class AggregateRepositoryFake<AGGREGATE : AggregateRoot<ID>, ID : ValueObject> : AggregateRepositoryPort<AGGREGATE, ID> {
 
     protected val storage = ConcurrentHashMap<ID, AGGREGATE>()
 

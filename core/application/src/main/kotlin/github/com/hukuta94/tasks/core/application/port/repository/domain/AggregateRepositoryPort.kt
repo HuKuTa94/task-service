@@ -1,8 +1,9 @@
 package github.com.hukuta94.tasks.core.application.port.repository.domain
 
 import github.com.hukuta94.tasks.core.domain.AggregateRoot
+import github.com.hukuta94.tasks.core.domain.ValueObject
 
-interface AggregateRepositoryPort<AGGREGATE : AggregateRoot<ID>, ID> {
+interface AggregateRepositoryPort<AGGREGATE : AggregateRoot<ID>, ID : ValueObject> {
 
     fun add(aggregate: AGGREGATE)
 
