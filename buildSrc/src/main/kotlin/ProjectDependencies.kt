@@ -24,6 +24,7 @@ fun Project.applyCommonProjectSetup() {
         add("testImplementation", PrivateLibs.Kotest.property)
         add("testImplementation", PrivateLibs.Kotest.engine)
         add("testImplementation", PrivateLibs.Kotest.core_jvm)
+        add("testFixturesImplementation", PrivateLibs.Kotest.core_jvm)
         add("testImplementation", PrivateLibs.Kotest.assertions_arrow)
         add("testImplementation", PrivateLibs.Kotest.assertions_arrow_jvm)
 
