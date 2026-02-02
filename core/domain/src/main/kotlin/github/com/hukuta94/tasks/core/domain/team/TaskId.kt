@@ -4,7 +4,7 @@ import github.com.hukuta94.tasks.core.domain.ValueObject
 import java.util.UUID
 
 @JvmInline
-value class TaskId private constructor(
+value class TaskId(
     val value: UUID,
 ): ValueObject {
     companion object {

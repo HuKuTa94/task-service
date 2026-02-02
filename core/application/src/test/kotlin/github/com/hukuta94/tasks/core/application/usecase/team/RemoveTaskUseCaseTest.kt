@@ -20,13 +20,10 @@ class RemoveTaskUseCaseTest : StringSpec({
             saveTeam = saveTeam,
         )
 
-        val result = usecase(
-            teamId = teamId,
-            taskId = taskId,
-        )
+        val result = usecase(taskId)
 
         result shouldBe Either.Left(RemoveTaskUseCaseError.TeamNotFound)
-        findTeam.verifyInvoked(teamId = teamId)
+        findTeam.verifyInvoked(taskId = taskId)
         saveTeam.verifyInvoked(expectedCalls = 0)
     }
 
@@ -40,13 +37,10 @@ class RemoveTaskUseCaseTest : StringSpec({
             saveTeam = saveTeam,
         )
 
-        val result = usecase(
-            teamId = team.id,
-            taskId = taskId,
-        )
+        val result = usecase(taskId)
 
         result shouldBe Either.Left(RemoveTaskUseCaseError.TaskNotFound)
-        findTeam.verifyInvoked(teamId = team.id)
+        findTeam.verifyInvoked(taskId = taskId)
         saveTeam.verifyInvoked(expectedCalls = 0)
     }
 
@@ -63,14 +57,11 @@ class RemoveTaskUseCaseTest : StringSpec({
             saveTeam = saveTeam,
         )
 
-        val result = usecase(
-            teamId = team.id,
-            taskId = taskId,
-        )
+        val result = usecase(taskId = taskId,)
 
         result.shouldBeRight()
         team.tasks shouldHaveSize 0
-        findTeam.verifyInvoked(teamId = team.id)
+        findTeam.verifyInvoked(taskId = taskId)
         saveTeam.verifyInvoked(expectedCalls = 1)
     }
 })

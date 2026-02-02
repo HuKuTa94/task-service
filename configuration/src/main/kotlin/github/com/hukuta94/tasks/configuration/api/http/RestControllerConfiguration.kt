@@ -3,7 +3,7 @@ package github.com.hukuta94.tasks.configuration.api.http
 import github.com.hukuta94.tasks.api.http.IndexController
 import github.com.hukuta94.tasks.api.http.task.ChangeTaskPriorityEndpointV1
 import github.com.hukuta94.tasks.api.http.task.CreateTaskEndpointV1
-import github.com.hukuta94.tasks.api.http.task.UpdateTaskEndpointV1
+import github.com.hukuta94.tasks.api.http.task.UpdateTaskNameDescriptionEndpointV1
 import github.com.hukuta94.tasks.api.http.team.CreateTeamEndpointV1
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
@@ -22,7 +22,7 @@ open class RestControllerConfiguration {
     open fun createTaskEndpoint() = CreateTaskEndpointV1()
 
     @Bean
-    open fun updateTaskEndpoint() = UpdateTaskEndpointV1()
+    open fun updateTaskEndpoint() = UpdateTaskNameDescriptionEndpointV1()
 
     @Bean
     open fun changeTaskPriorityEndpoint() = ChangeTaskPriorityEndpointV1()

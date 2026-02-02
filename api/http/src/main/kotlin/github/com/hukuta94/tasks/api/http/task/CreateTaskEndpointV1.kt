@@ -1,21 +1,31 @@
 package github.com.hukuta94.tasks.api.http.task
 
+import arrow.core.Either.Companion.zipOrAccumulate
 import github.com.hukuta94.tasks.api.http.API_V1_TASKS
 import github.com.hukuta94.tasks.api.http.TASKS
+import github.com.hukuta94.tasks.api.http.toDomainTeamId
+import github.com.hukuta94.tasks.api.http.toInvalidParamsBadRequest
+import github.com.hukuta94.tasks.api.http.validated
+import github.com.hukuta94.tasks.core.application.usecase.team.CreateTaskUseCase
+import github.com.hukuta94.tasks.core.domain.common.NotEmptyLimitedString
+import github.com.hukuta94.tasks.core.domain.team.TaskId
 import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.media.Content
 import io.swagger.v3.oas.annotations.media.Schema
 import io.swagger.v3.oas.annotations.responses.ApiResponse
 import io.swagger.v3.oas.annotations.responses.ApiResponses
 import org.springframework.http.MediaType
+import org.springframework.http.ResponseEntity
+import org.springframework.http.ResponseEntity.ok
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RestController
 import java.util.UUID
 
 @RestController
-class CreateTaskEndpointV1() {
-
+class CreateTaskEndpointV1(
+    private val useCase: CreateTaskUseCase,
+) {
     @Operation(
         summary = "Create a new task",
         tags = [TASKS],
@@ -42,44 +52,43 @@ class CreateTaskEndpointV1() {
                     ),
                 ],
             ),
-            ApiResponse(
-                responseCode = "422",
-                description = "Business error",
-                content = [
-                    Content(
-                        mediaType = MediaType.APPLICATION_JSON_VALUE,
-                        schema = Schema(implementation = CreateTaskErrorResponse::class)
-                    ),
-                ],
-            ),
         ]
     )
     @PostMapping(API_V1_TASKS)
-    fun invoke(@RequestBody request: CreateTaskRequest) = CreateTaskResponse(taskId = UUID.randomUUID())
+    fun invoke(@RequestBody request: CreateTaskRequest): ResponseEntity<*> =
+        validateRequest(request).fold(
+            ifLeft = { errors -> errors.toInvalidParamsBadRequest() },
+            ifRight = { (name, description) ->
+                useCase(
+                    teamId = request.teamId.toDomainTeamId(),
+                    name = name,
+                    description = description,
+                ).toResponse()
+            },
+        )
+
+    private fun validateRequest(request: CreateTaskRequest) =
+        zipOrAccumulate(
+            NotEmptyLimitedString.validated(request::name.name, request.name),
+            NotEmptyLimitedString.validated(request::description.name, request.description),
+        ) { name, description ->
+            name to description
+        }
 }
 
 data class CreateTaskRequest(
-    @Schema(
-        requiredMode = Schema.RequiredMode.REQUIRED,
-        description = "External id of the task"
-    ) val externalId: String,
-    @Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "Name") val name: String,
+    @field:Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "Team ID")
+    val teamId: UUID,
+
+    @field:Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "Name")
+    val name: String,
+
+    @field:Schema(requiredMode = Schema.RequiredMode.REQUIRED, description = "Description")
+    val description: String,
 )
 
 data class CreateTaskResponse(
-    @Schema(description = "Task id") val taskId: UUID
+    @field:Schema(description = "Task ID") val taskId: UUID,
 )
 
-data class CreateTaskErrorResponse(val error: CreateTaskRestError)
-
-//private fun CreateTaskUseCaseError.toRestError() = when (this) {
-//    CreateTaskUseCaseError.AlreadyExist ->
-//        restBusinessError(CreateTaskErrorResponse(CreateTaskRestError.ALREADY_EXISTS))
-//}
-//
-//private fun TaskId.toResponse() =
-//    ok(CreateTaskResponse(this.value.javaUUID))
-
-enum class CreateTaskRestError {
-    ALREADY_EXISTS
-}
+private fun TaskId.toResponse() = ok(CreateTaskResponse(taskId = this.value))

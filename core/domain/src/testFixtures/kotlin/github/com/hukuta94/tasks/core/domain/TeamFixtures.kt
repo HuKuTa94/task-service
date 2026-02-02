@@ -2,8 +2,9 @@ package github.com.hukuta94.tasks.core.domain
 
 import github.com.hukuta94.tasks.core.domain.team.Team
 import github.com.hukuta94.tasks.core.domain.team.TeamId
+import java.util.UUID
 
-fun teamId() = TeamId.new()
+fun teamId(uuid: UUID? = null) = uuid?.let { TeamId(it) } ?: TeamId.new()
 
 fun team(
     id: TeamId = teamId()

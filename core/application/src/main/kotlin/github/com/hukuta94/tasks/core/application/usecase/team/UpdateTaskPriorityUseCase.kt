@@ -16,13 +16,13 @@ class UpdateTaskPriorityUseCase(
 ): UseCase {
     operator fun invoke(
         taskId: TaskId,
-        newPriority: Priority,
+        priority: Priority,
     ): Either<UpdateTaskPriorityUseCaseError, Unit> = either {
         val team = findTeam(taskId)
         ensureNotNull(team) {
             UpdateTaskPriorityUseCaseError.TaskNotFound
         }
-        team.updateTaskPriority(taskId, newPriority).mapLeft { domainError ->
+        team.updateTaskPriority(taskId, priority).mapLeft { domainError ->
             when (domainError) {
                 UpdateTaskPriorityError.TaskNotFound -> UpdateTaskPriorityUseCaseError.TaskNotFound
                 UpdateTaskPriorityError.PriorityIsOutOfBound -> UpdateTaskPriorityUseCaseError.PriorityIsOutOfBound

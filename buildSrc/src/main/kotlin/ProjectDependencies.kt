@@ -96,6 +96,10 @@ object Libs {
         private const val version = "5.4.0"
         const val mockito_kotlin = "org.mockito.kotlin:mockito-kotlin:$version"
     }
+    object Mockk {
+        private const val version = "1.13.13"
+        const val mockk = "io.mockk:mockk:$version"
+    }
     object ArchUnit {
         private const val version = "1.4.1"
         const val junit5 = "com.tngtech.archunit:archunit-junit5:$version"
@@ -131,7 +135,6 @@ object Libs {
         private const val version = "2.2.40"
         const val models = "io.swagger.core.v3:swagger-models-jakarta:$version"
         const val annotations = "io.swagger.core.v3:swagger-annotations-jakarta:$version"
-
     }
 }
 
