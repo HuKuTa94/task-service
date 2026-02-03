@@ -12,6 +12,7 @@ include("api:http")
 // Out/Secondary/Driven adapters
 include("infrastructure:orm:commons")
 include("infrastructure:orm:spring")
+include("infrastructure:persistence:postgresql")
 include("infrastructure:persistence:migrations")
 
 // Configuration of whole application

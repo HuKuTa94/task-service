@@ -13,6 +13,12 @@ class Team(
     private val _tasks: MutableList<Task> = mutableListOf(),
 ) : AggregateRoot<TeamId>(id, version) {
 
+    init {
+        if (_tasks.isNotEmpty()) {
+            _tasks.sortBy { it.priority.value }
+        }
+    }
+
     val tasks: List<Task>
         get() = _tasks.toList()
 

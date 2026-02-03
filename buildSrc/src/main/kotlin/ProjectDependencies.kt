@@ -25,8 +25,8 @@ fun Project.applyCommonProjectSetup() {
         add("testImplementation", PrivateLibs.Kotest.engine)
         add("testImplementation", PrivateLibs.Kotest.core_jvm)
         add("testFixturesImplementation", PrivateLibs.Kotest.core_jvm)
-        add("testImplementation", PrivateLibs.Kotest.assertions_arrow)
-        add("testImplementation", PrivateLibs.Kotest.assertions_arrow_jvm)
+        add("testImplementation", PrivateLibs.Kotest.Extensions.arrow)
+        add("testImplementation", PrivateLibs.Kotest.Extensions.arrow_jvm)
 
         // arrow
         add("implementation", PrivateLibs.ArrowKt.core)
@@ -71,9 +71,11 @@ object PrivateLibs {
         const val engine = "io.kotest:kotest-framework-engine:$version"
         const val core_jvm = "io.kotest:kotest-assertions-core-jvm:$version"
 
-        private const val kotest_arrow_version = "2.0.0"
-        const val assertions_arrow = "io.kotest.extensions:kotest-assertions-arrow:$kotest_arrow_version"
-        const val assertions_arrow_jvm = "io.kotest.extensions:kotest-assertions-arrow-jvm:$kotest_arrow_version"
+        object Extensions {
+            private const val arrow_version = "2.0.0"
+            const val arrow = "io.kotest.extensions:kotest-assertions-arrow:$arrow_version"
+            const val arrow_jvm = "io.kotest.extensions:kotest-assertions-arrow:$arrow_version"
+        }
     }
     object ArrowKt {
         private const val version = "2.1.2"
@@ -86,11 +88,18 @@ object PrivateLibs {
  */
 object Libs {
     object TestContainers {
-        private const val version = "1.18.0"
+        private const val version = "1.20.4"
         const val postgresql = "org.testcontainers:postgresql:$version"
     }
     object Kotest {
-        const val kotest_extensions_spring = "io.kotest:kotest-extensions-spring-jvm:${PrivateLibs.Kotest.version}"
+        object Extensions {
+            private const val arrow_version = "2.0.0"
+            const val arrow = "io.kotest.extensions:kotest-assertions-arrow:$arrow_version"
+            const val arrow_jvm = "io.kotest.extensions:kotest-assertions-arrow:$arrow_version"
+
+            const val spring = "io.kotest.extensions:kotest-extensions-spring:1.3.0"
+            const val spring_jvm = "io.kotest:kotest-extensions-spring-jvm:${PrivateLibs.Kotest.version}"
+        }
     }
     object Mockito {
         private const val version = "5.4.0"
@@ -125,7 +134,7 @@ object Libs {
     }
     object Postgresql {
         private const val version = "42.3.1"
-        const val postgresql = "org.postgresql:postgresql:$version"
+        const val postgresql = "org.postgresql:postgresql"//:$version"
     }
     object Jackson {
         private const val version = "2.13.4"
