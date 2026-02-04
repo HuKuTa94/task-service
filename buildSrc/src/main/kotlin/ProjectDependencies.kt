@@ -117,6 +117,7 @@ object Libs {
         private const val version = "6.2.12"
         const val tx = "org.springframework:spring-tx:$version"
         const val context = "org.springframework:spring-context:$version"
+        const val doc = "org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0"
     }
     object SpringBoot {
         private const val version = "3.5.5"
@@ -143,6 +144,7 @@ object Libs {
         private const val version = "2.2.40"
         const val models = "io.swagger.core.v3:swagger-models-jakarta:$version"
         const val annotations = "io.swagger.core.v3:swagger-annotations-jakarta:$version"
+
     }
 }
 

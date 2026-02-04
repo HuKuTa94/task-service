@@ -25,6 +25,7 @@ dependencies {
     // spring
     implementation(platform(Libs.SpringBoot.bom))
     implementation(Libs.Liquibase.core)
+    implementation(Libs.Spring.doc)
     implementation(Libs.SpringBoot.starter_web)
     implementation(Libs.SpringBoot.starter_jdbc)
 }
