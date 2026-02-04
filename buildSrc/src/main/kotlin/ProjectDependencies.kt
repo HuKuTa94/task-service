@@ -133,8 +133,7 @@ object Libs {
         const val core = "org.liquibase:liquibase-core:$version"
     }
     object Postgresql {
-        private const val version = "42.3.1"
-        const val postgresql = "org.postgresql:postgresql"//:$version"
+        const val postgresql = "org.postgresql:postgresql"
     }
     object Jackson {
         private const val version = "2.13.4"
