@@ -8,40 +8,30 @@ import github.com.hukuta94.tasks.core.application.usecase.team.UpdateTaskNameDes
 import github.com.hukuta94.tasks.core.application.usecase.team.UpdateTaskNameDescriptionUseCaseError
 import github.com.hukuta94.tasks.core.domain.notEmptyLimitedString
 import github.com.hukuta94.tasks.core.domain.taskId
+import io.kotest.core.spec.style.StringSpec
 import io.mockk.every
 import io.mockk.mockk
-import org.junit.jupiter.api.Test
-import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest
-import org.springframework.context.annotation.Bean
-import org.springframework.context.annotation.Configuration
 import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity.ok
-import org.springframework.test.context.ContextConfiguration
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.patch
+import org.springframework.test.web.servlet.setup.MockMvcBuilders
 
-@WebMvcTest
-@ContextConfiguration(classes = [UpdateTaskNameDescriptionEndpointV1Test.TestConfiguration::class])
-class UpdateTaskNameDescriptionEndpointV1Test {
+@WebMvcTest(UpdateTaskNameDescriptionEndpointV1::class)
+class UpdateTaskNameDescriptionEndpointV1Test : StringSpec({
 
-    @Configuration
-    open class TestConfiguration {
-        @Bean
-        open fun useCase() = mockk<UpdateTaskNameDescriptionUseCase>()
-
-        @Bean
-        open fun endpoint(useCase: UpdateTaskNameDescriptionUseCase) = UpdateTaskNameDescriptionEndpointV1(useCase)
-    }
-
-    @Autowired
+    lateinit var useCase: UpdateTaskNameDescriptionUseCase
     lateinit var mockMvc: MockMvc
 
-    @Autowired
-    lateinit var useCase: UpdateTaskNameDescriptionUseCase
+    beforeTest {
+        useCase = mockk()
+        mockMvc = MockMvcBuilders
+            .standaloneSetup(UpdateTaskNameDescriptionEndpointV1(useCase))
+            .build()
+    }
 
-    @Test
-    fun `validation errors`() {
+    "validation errors" {
         val taskId = taskId()
         val expectedErrorMessage = "Must be not empty and not too long"
 
@@ -49,23 +39,20 @@ class UpdateTaskNameDescriptionEndpointV1Test {
             contentType = MediaType.APPLICATION_JSON
             content = jsonMapper.writeValueAsString(invalidUpdateTaskNameDescriptionRequest())
         }.andExpect {
+            status { isBadRequest() }
             content {
                 contentType(MediaType.APPLICATION_JSON)
-                status { isBadRequest() }
-                content {
-                    jsonPath("$.type") { value("BAD_REQUEST") }
-                    jsonPath("$.errors.length()") { value(2) }
-                    jsonPath("$.errors[0].field") { value("name") }
-                    jsonPath("$.errors[1].field") { value("description") }
-                    jsonPath("$.errors[0].message") { value(expectedErrorMessage) }
-                    jsonPath("$.errors[1].message") { value(expectedErrorMessage) }
-                }
+                jsonPath("$.type") { value("BAD_REQUEST") }
+                jsonPath("$.errors.length()") { value(2) }
+                jsonPath("$.errors[0].field") { value("name") }
+                jsonPath("$.errors[1].field") { value("description") }
+                jsonPath("$.errors[0].message") { value(expectedErrorMessage) }
+                jsonPath("$.errors[1].message") { value(expectedErrorMessage) }
             }
         }
     }
 
-    @Test
-    fun `task is not found`() {
+    "task is not found" {
         val taskId = taskId()
         val request = updateTaskNameDescriptionRequest(
             name = "New Task Name",
@@ -84,14 +71,11 @@ class UpdateTaskNameDescriptionEndpointV1Test {
             contentType = MediaType.APPLICATION_JSON
             content = jsonMapper.writeValueAsString(request)
         }.andExpect {
-            content {
-                status { isNotFound() }
-            }
+            status { isNotFound() }
         }
     }
 
-    @Test
-    fun `succeed when request contains only name`() {
+    "succeed when request contains only name" {
         val taskId = taskId()
         val request = updateTaskNameDescriptionRequest(
             name = "New Task Name",
@@ -102,7 +86,7 @@ class UpdateTaskNameDescriptionEndpointV1Test {
             useCase(
                 taskId = taskId,
                 name = request.name?.let { notEmptyLimitedString(it) },
-                description = request.description?.let { notEmptyLimitedString(it) },
+                description = null,
             )
         } returns Unit.right()
 
@@ -110,14 +94,11 @@ class UpdateTaskNameDescriptionEndpointV1Test {
             contentType = MediaType.APPLICATION_JSON
             content = jsonMapper.writeValueAsString(request)
         }.andExpect {
-            content {
-                status { ok() }
-            }
+            status { ok() }
         }
     }
 
-    @Test
-    fun `succeed when request contains only description`() {
+    "succeed when request contains only description" {
         val taskId = taskId()
         val request = updateTaskNameDescriptionRequest(
             name = null,
@@ -127,7 +108,7 @@ class UpdateTaskNameDescriptionEndpointV1Test {
         every {
             useCase(
                 taskId = taskId,
-                name = request.name?.let { notEmptyLimitedString(it) },
+                name = null,
                 description = request.description?.let { notEmptyLimitedString(it) },
             )
         } returns Unit.right()
@@ -136,14 +117,11 @@ class UpdateTaskNameDescriptionEndpointV1Test {
             contentType = MediaType.APPLICATION_JSON
             content = jsonMapper.writeValueAsString(request)
         }.andExpect {
-            content {
-                status { ok() }
-            }
+            status { ok() }
         }
     }
 
-    @Test
-    fun `not updates task when name and description are absent`() {
+    "not updates task when name and description are absent" {
         val taskId = taskId()
         val request = updateTaskNameDescriptionRequest(
             name = null,
@@ -153,8 +131,8 @@ class UpdateTaskNameDescriptionEndpointV1Test {
         every {
             useCase(
                 taskId = taskId,
-                name = request.name?.let { notEmptyLimitedString(it) },
-                description = request.description?.let { notEmptyLimitedString(it) },
+                name = null,
+                description = null,
             )
         } returns Unit.right()
 
@@ -162,14 +140,11 @@ class UpdateTaskNameDescriptionEndpointV1Test {
             contentType = MediaType.APPLICATION_JSON
             content = jsonMapper.writeValueAsString(request)
         }.andExpect {
-            content {
-                status { ok() }
-            }
+            status { ok() }
         }
     }
 
-    @Test
-    fun `succeed when request contains name and description`() {
+    "succeed when request contains name and description" {
         val taskId = taskId()
         val request = updateTaskNameDescriptionRequest(
             name = "New Task Name",
@@ -188,9 +163,7 @@ class UpdateTaskNameDescriptionEndpointV1Test {
             contentType = MediaType.APPLICATION_JSON
             content = jsonMapper.writeValueAsString(request)
         }.andExpect {
-            content {
-                status { ok() }
-            }
+            status { ok() }
         }
     }
-}
+})
