@@ -1,3 +1,6 @@
+volumes:
+  postgres-data:
+
 services:
   app:
     build:
@@ -8,3 +11,21 @@ services:
         - GROUP_ID=${GROUP_ID:-1000}
     ports:
       - "8080:8080"
+    depends_on:
+      - postgres
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5432/tasks
+      - SPRING_DATASOURCE_USERNAME=tasks
+      - SPRING_DATASOURCE_PASSWORD=tasks
+
+  postgres:
+    image: postgres:15-alpine
+    ports:
+      - "15432:5432"
+    environment:
+      - POSTGRES_USER=tasks
+      - POSTGRES_PASSWORD=tasks
+      - POSTGRES_DB=tasks
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d

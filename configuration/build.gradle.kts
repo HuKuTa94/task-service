@@ -19,14 +19,12 @@ dependencies {
     api(project(":api:http"))
 
     // infrastructure adapters
-    api(project(":infrastructure:orm:spring"))
-    implementation(project(":infrastructure:orm:commons"))
-//    implementation(project(":infrastructure:persistence:migrations"))
+    api(project(":infrastructure:persistence:postgresql"))
 
     // frameworks
     // spring
     implementation(platform(Libs.SpringBoot.bom))
+    implementation(Libs.Liquibase.core)
     implementation(Libs.SpringBoot.starter_web)
     implementation(Libs.SpringBoot.starter_jdbc)
-    implementation(Libs.SpringBoot.starter_data_jpa)
 }
