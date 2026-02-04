@@ -36,9 +36,9 @@ class PostgresUpdateTaskNameDescriptionTest : StringSpec() {
             update(task)
             val result = context.findTask(task.id)
 
-            result shouldNotBe null
-            result?.name shouldBe newName
-            result?.description shouldBe task.description
+            result!! shouldNotBe null
+            result.name shouldBe newName
+            result.description shouldBe task.description
         }
 
         "updates task description" {
@@ -50,9 +50,9 @@ class PostgresUpdateTaskNameDescriptionTest : StringSpec() {
             update(task)
             val result = context.findTask(task.id)
 
-            result shouldNotBe null
-            result?.description shouldBe task.description
-            result?.name shouldBe task.name
+            result!! shouldNotBe null
+            result.description shouldBe task.description
+            result.name shouldBe task.name
         }
 
         "updates both fields" {
@@ -68,9 +68,9 @@ class PostgresUpdateTaskNameDescriptionTest : StringSpec() {
             update(task)
             val result = context.findTask(task.id)
 
-            result shouldNotBe null
-            result?.name shouldBe newName
-            result?.description shouldBe newDesc
+            result!! shouldNotBe null
+            result.name shouldBe newName
+            result.description shouldBe newDesc
         }
 
         "does not change priority" {
@@ -82,8 +82,8 @@ class PostgresUpdateTaskNameDescriptionTest : StringSpec() {
             update(task)
             val result = context.findTask(task.id)
 
-            result shouldNotBe null
-            result?.priority shouldBe task.priority
+            result!! shouldNotBe null
+            result.priority shouldBe task.priority
         }
 
         "does not affect other tasks" {
@@ -96,9 +96,9 @@ class PostgresUpdateTaskNameDescriptionTest : StringSpec() {
             update(taskToUpdate)
             val result = context.findTask(untouchedTask.id)
 
-            result shouldNotBe null
-            result?.id shouldBe untouchedTask.id
-            result?.name shouldNotBe newName
+            result!! shouldNotBe null
+            result.id shouldBe untouchedTask.id
+            result.name shouldNotBe newName
         }
 
         "does nothing when task does not exist" {
@@ -119,8 +119,8 @@ class PostgresUpdateTaskNameDescriptionTest : StringSpec() {
             update(task)
             val result = context.findTask(task.id)
 
-            result shouldNotBe null
-            result?.name shouldBe task.name
+            result!! shouldNotBe null
+            result.name shouldBe task.name
         }
     }
 }

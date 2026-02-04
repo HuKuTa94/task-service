@@ -40,10 +40,10 @@ class PostgresSaveTeamTest : StringSpec() {
             val result = context.findTeam(team.id)
 
             // then
-            result shouldNotBe null
-            result?.id shouldBe team.id
-            result?.tasks?.size shouldBe taskCount
-            result?.version?.value shouldBe taskCount
+            result!! shouldNotBe null
+            result.id shouldBe team.id
+            result.tasks.size shouldBe taskCount
+            result.version.value shouldBe taskCount
         }
 
         "saves team when it already exists" {
@@ -61,10 +61,10 @@ class PostgresSaveTeamTest : StringSpec() {
             val result = context.findTeam(team.id)
 
             // then
-            result shouldNotBe null
-            result?.id shouldBe team.id
-            result?.tasks?.size shouldBe 2
-            result?.version shouldBe version.next()
+            result!! shouldNotBe null
+            result.id shouldBe team.id
+            result.tasks.size shouldBe 2
+            result.version shouldBe version.next()
         }
 
         "saves team when one task was removed" {
@@ -78,10 +78,10 @@ class PostgresSaveTeamTest : StringSpec() {
             val result = context.findTeam(team.id)
 
             // then
-            result shouldNotBe null
-            result?.id shouldBe team.id
-            result?.tasks?.size shouldBe 1
-            result?.version shouldBe version.next()
+            result!! shouldNotBe null
+            result.id shouldBe team.id
+            result.tasks.size shouldBe 1
+            result.version shouldBe version.next()
         }
 
         "saves team when task priority was changed" {
@@ -97,11 +97,11 @@ class PostgresSaveTeamTest : StringSpec() {
             val result = context.findTeam(team.id)
 
             // then
-            result shouldNotBe null
-            result?.id shouldBe team.id
-            result?.version shouldBe version.next()
-            result?.tasks?.size shouldBe taskCount
-            result?.tasks?.first()!!.apply {
+            result!! shouldNotBe null
+            result.id shouldBe team.id
+            result.version shouldBe version.next()
+            result.tasks.size shouldBe taskCount
+            result.tasks.first().apply {
                 id shouldBe task.id
                 priority.value shouldBe 1
                 name shouldBe task.name

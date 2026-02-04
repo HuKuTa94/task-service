@@ -39,9 +39,9 @@ class PostgresFindTeamByTaskIdTest : StringSpec() {
 
             val result = find(task.id)
 
-            result shouldNotBe null
-            result?.id shouldBe team.id
-            result?.tasks?.size shouldBe 3
+            result!! shouldNotBe null
+            result.id shouldBe team.id
+            result.tasks.size shouldBe 3
         }
 
         "finds correct version" {
@@ -50,8 +50,8 @@ class PostgresFindTeamByTaskIdTest : StringSpec() {
 
             val result = find(task.id)
 
-            result shouldNotBe null
-            result?.version shouldBe team.version
+            result!! shouldNotBe null
+            result.version shouldBe team.version
         }
 
         "finds all tasks of team not only requested one" {
@@ -60,8 +60,8 @@ class PostgresFindTeamByTaskIdTest : StringSpec() {
 
             val result = find(task.id)
 
-            result shouldNotBe null
-            result?.tasks?.map { it.id } shouldContainExactlyInAnyOrder team.tasks.map { it.id }
+            result!! shouldNotBe null
+            result.tasks.map { it.id } shouldContainExactlyInAnyOrder team.tasks.map { it.id }
         }
 
         "does not mix tasks from other teams" {
@@ -72,9 +72,9 @@ class PostgresFindTeamByTaskIdTest : StringSpec() {
 
             val result = find(task.id)
 
-            result shouldNotBe null
-            result?.id shouldBe team1.id
-            result?.tasks?.size shouldBe 2
+            result!! shouldNotBe null
+            result.id shouldBe team1.id
+            result.tasks.size shouldBe 2
         }
 
         "finds same aggregate on repeated calls" {
@@ -93,8 +93,8 @@ class PostgresFindTeamByTaskIdTest : StringSpec() {
 
             val result = find(task.id)
 
-            result shouldNotBe null
-            result?.id shouldBe team.id
+            result!! shouldNotBe null
+            result.id shouldBe team.id
         }
     }
 }

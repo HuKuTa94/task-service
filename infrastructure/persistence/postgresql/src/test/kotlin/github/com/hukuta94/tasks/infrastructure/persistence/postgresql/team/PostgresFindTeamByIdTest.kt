@@ -40,9 +40,9 @@ class PostgresFindTeamByIdTest : StringSpec() {
             val result = find(team.id)
 
             result shouldNotBe null
-            result?.id shouldBe team.id
-            result?.tasks?.size shouldBe 1
-            result?.tasks?.first()?.apply {
+            result!!.id shouldBe team.id
+            result.tasks.size shouldBe 1
+            result.tasks.first().apply {
                 name shouldBe task.name
                 description shouldBe task.description
                 priority shouldBe task.priority
@@ -83,8 +83,9 @@ class PostgresFindTeamByIdTest : StringSpec() {
 
             val result = find(team1.id)
 
-            result?.tasks?.size shouldBe 2
-            result?.tasks?.map { it.id } shouldContainExactlyInAnyOrder team1.tasks.map { it.id }
+            result shouldNotBe null
+            result!!.tasks.size shouldBe 2
+            result.tasks.map { it.id } shouldContainExactlyInAnyOrder team1.tasks.map { it.id }
         }
 
         "multiple reads return identical aggregate" {

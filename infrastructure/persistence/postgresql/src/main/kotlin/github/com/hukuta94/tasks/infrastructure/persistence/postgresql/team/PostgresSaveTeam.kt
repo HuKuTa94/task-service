@@ -53,8 +53,29 @@ class PostgresSaveTeam(
     private fun deleteRemovedTasks(team: Team) {
         val ids = team.tasks.map { it.id.value }
 
+        val sql =
+            if (ids.isEmpty()) {
+                """
+                DELETE FROM tasks.tasks
+                WHERE team_id = :teamId
+            """.trimIndent()
+            } else {
+                """
+                DELETE FROM tasks.tasks
+                WHERE team_id = :teamId AND id NOT IN (:ids)
+            """.trimIndent()
+            }
+
+        val params = mutableMapOf<String, Any>(
+            "teamId" to team.id.value
+        )
+
+        if (ids.isNotEmpty()) {
+            params["ids"] = ids
+        }
+
         jdbcTemplate.update(
-            SQL_DELETE_REMOVED_TASKS,
+            sql,
             mapOf(
                 "ids" to ids,
                 "teamId" to team.id.value,
@@ -86,11 +107,6 @@ class PostgresSaveTeam(
             ON CONFLICT (id) DO UPDATE
             SET
                 priority = EXCLUDED.priority
-        """.trimIndent()
-
-        private val SQL_DELETE_REMOVED_TASKS = """
-            DELETE FROM tasks.tasks
-            WHERE team_id = :teamId AND (:idsEmpty = TRUE OR id NOT IN (:ids))
         """.trimIndent()
     }
 }

@@ -1,9 +1,13 @@
+@file:Suppress("TooManyFunctions", "Reason: Configuration class")
+
 package github.com.hukuta94.tasks.configuration.infrastructure.presistence.postgresql
 
 import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.common.VersionResultSetExtractor
 import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.PostgresFindTaskById
 import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.PostgresFindTeamById
 import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.PostgresFindTeamByTaskId
+import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.PostgresGetTaskByIdQuery
+import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.PostgresGetTasksByTeamIdQuery
 import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.PostgresSaveTeam
 import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.PostgresUpdateTaskNameDescription
 import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.TaskRowMapper
@@ -78,6 +82,20 @@ open class PostgresqlConfiguration {
     open fun updateTaskNameDescription(
         jdbcTemplate: NamedParameterJdbcTemplate,
     ) = PostgresUpdateTaskNameDescription(
+        jdbcTemplate = jdbcTemplate,
+    )
+
+    @Bean
+    open fun getTaskByIdQuery(
+        jdbcTemplate: NamedParameterJdbcTemplate,
+    ) = PostgresGetTaskByIdQuery(
+        jdbcTemplate = jdbcTemplate,
+    )
+
+    @Bean
+    open fun getTasksByTeamIdQuery(
+        jdbcTemplate: NamedParameterJdbcTemplate,
+    ) = PostgresGetTasksByTeamIdQuery(
         jdbcTemplate = jdbcTemplate,
     )
 }

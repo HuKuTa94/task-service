@@ -8,7 +8,7 @@ import github.com.hukuta94.tasks.core.domain.team.Team
 import github.com.hukuta94.tasks.core.domain.team.TeamId
 import org.springframework.jdbc.core.ResultSetExtractor
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate
-import java.util.*
+import java.util.UUID
 
 class PostgresFindTeamByTaskId(
     private val jdbcTemplate: NamedParameterJdbcTemplate,

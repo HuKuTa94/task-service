@@ -1,17 +1,17 @@
 package github.com.hukuta94.tasks.core.application.port.query.team
 
-import github.com.hukuta94.tasks.core.application.query.team.GetTaskById
-import github.com.hukuta94.tasks.core.domain.team.Task
+import github.com.hukuta94.tasks.core.application.query.task.GetTaskByIdQuery
+import github.com.hukuta94.tasks.core.application.query.task.TaskResponse
 import github.com.hukuta94.tasks.core.domain.team.TaskId
 import io.kotest.matchers.shouldBe
 
-class MockGetTaskById(
-    private val result: Task?,
-) : GetTaskById {
+class MockGetTaskByIdQuery(
+    private val result: TaskResponse?,
+) : GetTaskByIdQuery {
     private var calls: Int = 0
     private var lastCapturedTaskId: TaskId? = null
 
-    override fun invoke(taskId: TaskId): Task? {
+    override fun invoke(taskId: TaskId): TaskResponse? {
         calls++
         lastCapturedTaskId = taskId
         return result

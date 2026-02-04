@@ -33,11 +33,11 @@ class PostgresFindTaskByIdTest : StringSpec() {
 
             val result = find(expectedTask.id)
 
-            result shouldNotBe null
-            result?.id shouldBe expectedTask.id
-            result?.name shouldBe expectedTask.name
-            result?.description shouldBe expectedTask.description
-            result?.priority shouldBe expectedTask.priority
+            result!! shouldNotBe null
+            result.id shouldBe expectedTask.id
+            result.name shouldBe expectedTask.name
+            result.description shouldBe expectedTask.description
+            result.priority shouldBe expectedTask.priority
         }
 
         "returns null when task does not exist" {
@@ -52,8 +52,8 @@ class PostgresFindTaskByIdTest : StringSpec() {
 
             val result = find(expectedTask.id)
 
-            result shouldNotBe null
-            result?.id shouldBe expectedTask.id
+            result!! shouldNotBe null
+            result.id shouldBe expectedTask.id
         }
 
         "does not mix tasks between teams" {
@@ -63,8 +63,8 @@ class PostgresFindTaskByIdTest : StringSpec() {
 
             val result = find(taskFromTeam1.id)
 
-            result shouldNotBe null
-            result?.id shouldBe taskFromTeam1.id
+            result!! shouldNotBe null
+            result.id shouldBe taskFromTeam1.id
         }
 
         "returns updated task after save" {
@@ -76,10 +76,11 @@ class PostgresFindTaskByIdTest : StringSpec() {
 
             val result = find(task.id)
 
-            result shouldNotBe null
-            result?.name shouldBe task.name
-            result?.description shouldBe task.description
-            result?.priority shouldBe priority
+            result!! shouldNotBe null
+            result.id shouldBe task.id
+            result.name shouldBe task.name
+            result.description shouldBe task.description
+            result.priority shouldBe priority
         }
     }
 }

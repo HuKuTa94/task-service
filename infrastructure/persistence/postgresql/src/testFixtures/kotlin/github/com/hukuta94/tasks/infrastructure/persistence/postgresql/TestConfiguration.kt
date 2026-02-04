@@ -5,10 +5,13 @@ package github.com.hukuta94.tasks.infrastructure.persistence.postgresql
 import github.com.hukuta94.tasks.core.application.port.team.FindTaskById
 import github.com.hukuta94.tasks.core.application.port.team.FindTeamById
 import github.com.hukuta94.tasks.core.application.port.team.SaveTeam
+import github.com.hukuta94.tasks.core.application.port.team.UpdateTaskNameDescription
 import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.common.VersionResultSetExtractor
 import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.PostgresFindTaskById
 import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.PostgresFindTeamById
 import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.PostgresFindTeamByTaskId
+import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.PostgresGetTaskByIdQuery
+import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.PostgresGetTasksByTeamIdQuery
 import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.PostgresSaveTeam
 import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.PostgresUpdateTaskNameDescription
 import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.TaskRowMapper
@@ -104,15 +107,31 @@ open class TestConfiguration {
     )
 
     @Bean
+    open fun getTaskByIdQuery(
+        jdbcTemplate: NamedParameterJdbcTemplate,
+    ) = PostgresGetTaskByIdQuery(
+        jdbcTemplate = jdbcTemplate,
+    )
+
+    @Bean
+    open fun getTasksByTeamIdQuery(
+        jdbcTemplate: NamedParameterJdbcTemplate,
+    ) = PostgresGetTasksByTeamIdQuery(
+        jdbcTemplate = jdbcTemplate,
+    )
+
+    @Bean
     open fun postgresqlTestHelper(
         namedParameterJdbcTemplate: NamedParameterJdbcTemplate,
         saveTeam: SaveTeam,
         findTeamById: FindTeamById,
         findTaskById: FindTaskById,
+        updateTaskNameDescription: UpdateTaskNameDescription,
     ) = PostgresqlTestContext(
         jdbcTemplate = namedParameterJdbcTemplate,
         saveTeam = saveTeam,
         findTeamById = findTeamById,
         findTaskById = findTaskById,
+        updateTaskNameDescription = updateTaskNameDescription,
     )
 }
