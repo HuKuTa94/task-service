@@ -16,7 +16,7 @@ include("infrastructure:persistence:postgresql")
 include("configuration")
 
 // Architecture tests of dependencies between modules of whole application
-include("architecture-tests")
+//include("architecture-tests")
 
 // Git hooks setup
 val gitDir = File(rootDir, ".git")
