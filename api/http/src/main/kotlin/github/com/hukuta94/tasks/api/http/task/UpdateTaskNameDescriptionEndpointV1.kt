@@ -29,7 +29,7 @@ class UpdateTaskNameDescriptionEndpointV1(
     private val useCase: UpdateTaskNameDescriptionUseCase,
 ) {
     @Operation(
-        summary = "Update the task name/description",
+        summary = "Update task name/description",
         tags = [TASKS],
         operationId = "updateTaskNameDescription"
     )

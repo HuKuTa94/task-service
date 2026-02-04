@@ -27,7 +27,7 @@ class CreateTaskEndpointV1(
     private val useCase: CreateTaskUseCase,
 ) {
     @Operation(
-        summary = "Create a new task",
+        summary = "Create new task",
         tags = [TASKS],
         operationId = "createTask"
     )

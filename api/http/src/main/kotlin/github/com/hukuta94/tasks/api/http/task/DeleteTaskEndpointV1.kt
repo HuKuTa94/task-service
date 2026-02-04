@@ -23,7 +23,7 @@ class DeleteTaskEndpointV1(
     private val useCase: RemoveTaskUseCase,
 ) {
     @Operation(
-        summary = "Delete a new task",
+        summary = "Delete task",
         tags = [TASKS],
         operationId = "DeleteTask"
     )

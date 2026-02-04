@@ -29,7 +29,7 @@ class UpdateTaskPriorityEndpointV1(
     private val useCase: UpdateTaskPriorityUseCase,
 ) {
     @Operation(
-        summary = "Update the task priority",
+        summary = "Update task priority",
         tags = [TASKS],
         operationId = "updateTaskPriority"
     )
