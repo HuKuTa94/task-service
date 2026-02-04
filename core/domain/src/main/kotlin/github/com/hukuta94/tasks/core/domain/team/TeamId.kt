@@ -6,7 +6,7 @@ import java.util.UUID
 @JvmInline
 value class TeamId(
     val value: UUID,
-): ValueObject {
+) : ValueObject {
     companion object {
         fun new() = TeamId(value = UUID.randomUUID())
     }

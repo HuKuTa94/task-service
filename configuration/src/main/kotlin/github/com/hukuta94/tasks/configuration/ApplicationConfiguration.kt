@@ -14,4 +14,4 @@ import org.springframework.context.annotation.Import
     CoreConfiguration::class,
     InfrastructureConfiguration::class,
 )
-open class TasksApplicationConfiguration
+open class ApplicationConfiguration

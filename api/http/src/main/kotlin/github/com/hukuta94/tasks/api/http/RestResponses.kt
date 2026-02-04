@@ -4,8 +4,6 @@ import arrow.core.Nel
 import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity
 import io.swagger.v3.oas.annotations.media.Schema
-import org.springframework.http.HttpStatus
-import java.net.URI
 
 typealias Message = String
 
@@ -24,8 +22,6 @@ fun Nel<ValidationError>.toInvalidParamsBadRequest(): ResponseEntity<*> =
         .body(InvalidParamsResponse(this.all))
 
 fun ok(body: Any? = null) = ResponseEntity.ok(body)
-
-fun created(location: URI) = ResponseEntity.created(location).build<Any>()
 
 fun noContent() = ResponseEntity.noContent().build<Any>()
 

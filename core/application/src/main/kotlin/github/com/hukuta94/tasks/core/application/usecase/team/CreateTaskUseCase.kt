@@ -11,7 +11,7 @@ import github.com.hukuta94.tasks.core.domain.team.TeamId
 class CreateTaskUseCase(
     private val findTeam: FindTeamById,
     private val saveTeam: SaveTeam,
-): UseCase {
+) : UseCase {
     operator fun invoke(
         teamId: TeamId,
         name: NotEmptyLimitedString,

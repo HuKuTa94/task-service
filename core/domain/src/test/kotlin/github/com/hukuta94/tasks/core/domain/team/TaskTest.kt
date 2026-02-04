@@ -16,8 +16,8 @@ class TaskTest : StringSpec({
         val variants = listOf(
             newName to null,
             newName to newDesc,
-            null    to newDesc,
-            null    to null,
+            null to newDesc,
+            null to null,
         )
 
         checkAll(

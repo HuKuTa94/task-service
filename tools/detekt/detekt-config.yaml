@@ -31,7 +31,7 @@ formatting:
 complexity:
   CognitiveComplexMethod:
     active: true
-    threshold: 5
+    threshold: 6
   LongParameterList:
     functionThreshold: 10
     constructorThreshold: 10

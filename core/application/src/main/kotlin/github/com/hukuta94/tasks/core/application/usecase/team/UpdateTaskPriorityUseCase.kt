@@ -13,7 +13,7 @@ import github.com.hukuta94.tasks.core.domain.team.UpdateTaskPriorityError
 class UpdateTaskPriorityUseCase(
     private val findTeam: FindTeamByTaskId,
     private val saveTeam: SaveTeam,
-): UseCase {
+) : UseCase {
     operator fun invoke(
         taskId: TaskId,
         priority: Priority,

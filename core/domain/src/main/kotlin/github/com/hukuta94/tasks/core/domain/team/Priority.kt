@@ -9,23 +9,23 @@ import github.com.hukuta94.tasks.core.domain.ValueObject
 @JvmInline
 value class Priority internal constructor(
     val value: Int,
-): ValueObject {
+) : ValueObject {
 
     operator fun compareTo(other: Int) = value.compareTo(other)
 
     operator fun compareTo(other: Priority) = value.compareTo(other.value)
 
     companion object {
+        private const val MIN_PRIORITY_VALUE = 1
+
+        val MIN = Priority(MIN_PRIORITY_VALUE)
+
         fun from(value: Int): Either<PriorityError, Priority> = either {
             ensure(value >= 1) {
                 PriorityError.ZeroOrNegativeValue
             }
             Priority(value)
         }
-
-        val MIN = Priority(MIN_PRIORITY_VALUE)
-
-        private const val MIN_PRIORITY_VALUE = 1
     }
 }
 

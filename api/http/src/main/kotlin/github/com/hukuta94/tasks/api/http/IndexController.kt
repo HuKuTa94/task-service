@@ -9,5 +9,9 @@ import org.springframework.web.bind.annotation.RestController
 class IndexController {
 
     @GetMapping
-    fun index() = "Hello World"
+    fun index() = HELLO
+
+    companion object {
+        private const val HELLO = "Hello World"
+    }
 }

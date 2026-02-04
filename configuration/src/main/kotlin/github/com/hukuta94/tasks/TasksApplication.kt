@@ -1,6 +1,6 @@
 package github.com.hukuta94.tasks
 
-import github.com.hukuta94.tasks.configuration.TasksApplicationConfiguration
+import github.com.hukuta94.tasks.configuration.ApplicationConfiguration
 import org.springframework.boot.runApplication
 
 @Suppress(
@@ -8,5 +8,5 @@ import org.springframework.boot.runApplication
     "Reason: Spring requires spread operator to run application",
 )
 fun main(args: Array<String>) {
-    runApplication<TasksApplicationConfiguration>(*args)
+    runApplication<ApplicationConfiguration>(*args)
 }

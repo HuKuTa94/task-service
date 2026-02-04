@@ -12,7 +12,11 @@ import java.util.UUID
 class TaskRowMapper : RowMapper<Task> {
 
     override fun mapRow(rs: ResultSet, rowNum: Int) = mapRow(
-        rs, ID, NAME, DESCRIPTION, PRIORITY,
+        rs,
+        ID,
+        NAME,
+        DESCRIPTION,
+        PRIORITY,
     )
 
     fun mapRow(

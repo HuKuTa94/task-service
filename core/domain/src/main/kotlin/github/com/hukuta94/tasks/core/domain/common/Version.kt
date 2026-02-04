@@ -9,10 +9,10 @@ value class Version(
     fun previous() = Version(value - 1)
 
     companion object {
+        private val NEW = Version(0L)
+
         fun from(value: Long) = Version(value)
 
         fun new() = NEW
-
-        private val NEW = Version(0L)
     }
 }

@@ -99,7 +99,6 @@ class UpdateTaskPriorityEndpointV1(
 
     private fun validateRequest(request: UpdateTaskPriorityRequest) =
         Priority.validated(request::priority.name, request.priority)
-
 }
 
 data class UpdateTaskPriorityRequest(

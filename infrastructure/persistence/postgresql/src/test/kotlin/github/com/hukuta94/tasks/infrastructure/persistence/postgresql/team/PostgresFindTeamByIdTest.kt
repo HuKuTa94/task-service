@@ -79,11 +79,11 @@ class PostgresFindTeamByIdTest : StringSpec() {
 
         "returns only tasks belonging to requested team" {
             val team1 = context.addTeam(2)
-            val team2 = context.addTeam(3)
+            context.addTeam(3)
 
             val result = find(team1.id)
 
-            result?.tasks?.size shouldBe  2
+            result?.tasks?.size shouldBe 2
             result?.tasks?.map { it.id } shouldContainExactlyInAnyOrder team1.tasks.map { it.id }
         }
 

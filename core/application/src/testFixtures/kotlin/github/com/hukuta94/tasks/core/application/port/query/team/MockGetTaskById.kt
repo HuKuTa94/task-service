@@ -7,7 +7,7 @@ import io.kotest.matchers.shouldBe
 
 class MockGetTaskById(
     private val result: Task?,
-): GetTaskById {
+) : GetTaskById {
     private var calls: Int = 0
     private var lastCapturedTaskId: TaskId? = null
 

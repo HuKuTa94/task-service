@@ -12,7 +12,7 @@ import github.com.hukuta94.tasks.core.domain.team.TaskId
 class UpdateTaskNameDescriptionUseCase(
     private val findTask: FindTaskById,
     private val updateTask: UpdateTaskNameDescription,
-): UseCase {
+) : UseCase {
     operator fun invoke(
         taskId: TaskId,
         name: NotEmptyLimitedString?,

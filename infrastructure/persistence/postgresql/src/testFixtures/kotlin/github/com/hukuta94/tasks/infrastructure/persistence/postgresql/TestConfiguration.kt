@@ -1,8 +1,9 @@
+@file:Suppress("TooManyFunctions", "Reason: configuration class")
+
 package github.com.hukuta94.tasks.infrastructure.persistence.postgresql
 
 import github.com.hukuta94.tasks.core.application.port.team.FindTaskById
 import github.com.hukuta94.tasks.core.application.port.team.FindTeamById
-import github.com.hukuta94.tasks.core.application.port.team.FindTeamByTaskId
 import github.com.hukuta94.tasks.core.application.port.team.SaveTeam
 import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.common.VersionResultSetExtractor
 import github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team.PostgresFindTaskById
@@ -25,11 +26,10 @@ import org.testcontainers.containers.PostgreSQLContainer
 open class TestConfiguration {
 
     @Bean
-    open fun liquibase(dataSource: DataSource) =  SpringLiquibase().apply {
+    open fun liquibase(dataSource: DataSource) = SpringLiquibase().apply {
         changeLog = "classpath:db/changelog/db.changelog-master.yaml"
         setDataSource(dataSource)
     }
-
 
     @Bean
     open fun dataSource(container: PostgreSQLContainer<Nothing>) =

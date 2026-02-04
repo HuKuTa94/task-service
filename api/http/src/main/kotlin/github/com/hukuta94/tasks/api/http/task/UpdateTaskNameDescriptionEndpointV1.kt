@@ -1,7 +1,13 @@
 package github.com.hukuta94.tasks.api.http.task
 
 import arrow.core.Either.Companion.zipOrAccumulate
-import github.com.hukuta94.tasks.api.http.*
+import github.com.hukuta94.tasks.api.http.API_V1_TASK_BY_ID
+import github.com.hukuta94.tasks.api.http.TASKS
+import github.com.hukuta94.tasks.api.http.noContent
+import github.com.hukuta94.tasks.api.http.notFound
+import github.com.hukuta94.tasks.api.http.toDomainTaskId
+import github.com.hukuta94.tasks.api.http.toInvalidParamsBadRequest
+import github.com.hukuta94.tasks.api.http.validatedOptional
 import github.com.hukuta94.tasks.core.application.usecase.team.UpdateTaskNameDescriptionUseCase
 import github.com.hukuta94.tasks.core.application.usecase.team.UpdateTaskNameDescriptionUseCaseError
 import github.com.hukuta94.tasks.core.domain.common.NotEmptyLimitedString
@@ -16,7 +22,7 @@ import org.springframework.web.bind.annotation.PatchMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RestController
-import java.util.*
+import java.util.UUID
 
 @RestController
 class UpdateTaskNameDescriptionEndpointV1(
@@ -113,7 +119,8 @@ data class UpdateTaskNameDescriptionsRequest(
     @field:Schema(
         nullable = true,
         description = "Description",
-        requiredMode = Schema.RequiredMode.NOT_REQUIRED,)
+        requiredMode = Schema.RequiredMode.NOT_REQUIRED,
+    )
     val description: String?,
 )
 

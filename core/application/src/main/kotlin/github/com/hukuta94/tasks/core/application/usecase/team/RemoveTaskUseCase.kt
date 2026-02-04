@@ -12,7 +12,7 @@ import github.com.hukuta94.tasks.core.domain.team.TaskId
 class RemoveTaskUseCase(
     private val findTeam: FindTeamByTaskId,
     private val saveTeam: SaveTeam,
-): UseCase {
+) : UseCase {
     operator fun invoke(
         taskId: TaskId,
     ): Either<RemoveTaskUseCaseError, Unit> = either {

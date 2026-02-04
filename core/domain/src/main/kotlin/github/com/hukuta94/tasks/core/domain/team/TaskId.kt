@@ -6,7 +6,7 @@ import java.util.UUID
 @JvmInline
 value class TaskId(
     val value: UUID,
-): ValueObject {
+) : ValueObject {
     companion object {
         fun new() = TaskId(value = UUID.randomUUID())
     }

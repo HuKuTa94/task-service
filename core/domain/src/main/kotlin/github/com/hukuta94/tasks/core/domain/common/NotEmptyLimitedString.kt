@@ -11,6 +11,9 @@ value class NotEmptyLimitedString private constructor(
 ) : ValueObject {
 
     companion object {
+        private const val MIN_LENGTH = 1
+        private const val MAX_LENGTH = 256
+
         fun from(value: String): Either<StringValueError, NotEmptyLimitedString> = either {
             val string = value.trim()
             ensure(string.length >= MIN_LENGTH) {
@@ -21,9 +24,6 @@ value class NotEmptyLimitedString private constructor(
             }
             NotEmptyLimitedString(string)
         }
-
-        private const val MIN_LENGTH = 1
-        private const val MAX_LENGTH = 256
     }
 }
 

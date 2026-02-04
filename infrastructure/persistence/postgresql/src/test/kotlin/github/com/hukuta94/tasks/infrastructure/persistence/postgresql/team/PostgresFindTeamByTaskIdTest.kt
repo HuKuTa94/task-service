@@ -66,7 +66,7 @@ class PostgresFindTeamByTaskIdTest : StringSpec() {
 
         "does not mix tasks from other teams" {
             val team1 = context.addTeam(2)
-            val team2 = context.addTeam(3)
+            context.addTeam(3)
 
             val task = team1.tasks.first()
 
