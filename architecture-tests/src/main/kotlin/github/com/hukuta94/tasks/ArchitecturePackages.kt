@@ -20,7 +20,7 @@ val FRAMEWORK_PACKAGES = arrayOf(
     "com.google.protobuf..",
 )
 
-/* --------------------------------------- API (primary/input/drive) adapters --------------------------------------- */
+/* --------------------------------------- API (primary/driving/in) adapters --------------------------------------- */
 const val API_LAYER_PACKAGE = "$GROUP_ID_PACKAGE.api.."
 /* ------------------------------------------------------------------------------------------------------------------ */
 
@@ -39,13 +39,11 @@ const val CORE_DOMAIN = "core.domain"
 
 const val DOMAIN_LAYER_PACKAGE = "$GROUP_ID_PACKAGE.$CORE_DOMAIN.."
 const val DOMAIN_COMMON_PACKAGE = "$GROUP_ID_PACKAGE.$CORE_DOMAIN.common.."
-const val DOMAIN_AGGREGATE_PACKAGE = "$GROUP_ID_PACKAGE.$CORE_DOMAIN.aggregate.."
-const val DOMAIN_BUSINESS_RULE_PACKAGE = "$GROUP_ID_PACKAGE.$CORE_DOMAIN.rule.."
 
 val DOMAIN_ALLOWED_OUTSIDE_PACKAGES = PROGRAMMING_LANGUAGE_PACKAGES
 /* ------------------------------------------------------------------------------------------------------------------ */
 
-/* -------------------------------- Infrastructure (secondary/output/drive) adapters -------------------------------- */
+/* -------------------------------- Infrastructure (secondary/driven/out) adapters -------------------------------- */
 const val INFRASTRUCTURE_LAYER_PACKAGE = "$GROUP_ID_PACKAGE.infrastructure.."
 /* ------------------------------------------------------------------------------------------------------------------ */
 
@@ -72,8 +70,6 @@ val ALL_PROJECT_PACKAGES = mapOf(
     DOMAIN_LAYER_PACKAGE to setOf(
         DOMAIN_LAYER_PACKAGE,
         DOMAIN_COMMON_PACKAGE,
-        DOMAIN_AGGREGATE_PACKAGE,
-        DOMAIN_BUSINESS_RULE_PACKAGE,
     ),
 
     INFRASTRUCTURE_LAYER_PACKAGE to setOf(

@@ -3,6 +3,7 @@ package github.com.hukuta94.tasks.core.domain.team
 import arrow.core.Either
 import arrow.core.raise.either
 import arrow.core.raise.ensure
+import github.com.hukuta94.tasks.core.domain.DomainError
 import github.com.hukuta94.tasks.core.domain.ValueObject
 
 // Internal constructor is used only by Team aggregate; priority bounds are enforced at aggregate level.
@@ -29,6 +30,6 @@ value class Priority internal constructor(
     }
 }
 
-sealed interface PriorityError {
+sealed interface PriorityError : DomainError {
     object ZeroOrNegativeValue : PriorityError
 }

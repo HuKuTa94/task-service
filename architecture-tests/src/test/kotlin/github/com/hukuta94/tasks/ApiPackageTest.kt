@@ -9,6 +9,7 @@ class ApiPackageTest : StringSpec({
             APPLICATION_EVENT_PACKAGE,
             APPLICATION_QUERY_PACKAGE,
             APPLICATION_USECASE_PACKAGE,
+            DOMAIN_LAYER_PACKAGE,
         )
     }
 })

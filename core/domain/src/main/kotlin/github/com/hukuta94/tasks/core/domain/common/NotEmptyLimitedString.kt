@@ -3,6 +3,7 @@ package github.com.hukuta94.tasks.core.domain.common
 import arrow.core.Either
 import arrow.core.raise.either
 import arrow.core.raise.ensure
+import github.com.hukuta94.tasks.core.domain.DomainError
 import github.com.hukuta94.tasks.core.domain.ValueObject
 
 @JvmInline
@@ -27,7 +28,7 @@ value class NotEmptyLimitedString private constructor(
     }
 }
 
-sealed interface StringValueError {
+sealed interface StringValueError : DomainError {
     object EmptyString : StringValueError
     object TooLongString : StringValueError
 }

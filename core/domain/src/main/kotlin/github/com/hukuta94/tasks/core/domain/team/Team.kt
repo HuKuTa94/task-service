@@ -4,6 +4,7 @@ import arrow.core.Either
 import arrow.core.raise.either
 import arrow.core.raise.ensure
 import github.com.hukuta94.tasks.core.domain.AggregateRoot
+import github.com.hukuta94.tasks.core.domain.DomainError
 import github.com.hukuta94.tasks.core.domain.common.NotEmptyLimitedString
 import github.com.hukuta94.tasks.core.domain.common.Version
 
@@ -85,11 +86,11 @@ class Team(
     }
 }
 
-sealed interface RemoveTaskError {
+sealed interface RemoveTaskError : DomainError {
     object TaskNotFound : RemoveTaskError
 }
 
-sealed interface UpdateTaskPriorityError {
+sealed interface UpdateTaskPriorityError : DomainError {
     object PriorityIsOutOfBound : UpdateTaskPriorityError
     object TaskNotFound : UpdateTaskPriorityError
 }

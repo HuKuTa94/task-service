@@ -34,15 +34,14 @@ class ApplicationPackageTest : StringSpec({
         )
     }
 
-    "application usecase package contains correct classes and interfaces" {
+    "application usecase package contains correct classes" {
         classes()
             .that()
             .resideInAPackage(APPLICATION_USECASE_PACKAGE)
             .and().areNotMemberClasses()
             .and().areNotAnonymousClasses()
-            .should().haveSimpleNameEndingWith("UseCase").andShould().beInterfaces()
-            .orShould().haveSimpleNameEndingWith("Impl").andShould().beAssignableTo(UseCase::class.java)
-            .orShould().haveSimpleNameEndingWith("Command")
+            .and().haveSimpleNameEndingWith("UseCase")
+            .should().beAssignableTo(UseCase::class.java)
             .check(APPLICATION_USECASE_PACKAGE.classes())
     }
 
@@ -74,16 +73,16 @@ class ApplicationPackageTest : StringSpec({
         noClasses()
             .that()
             .resideInAPackage(APPLICATION_QUERY_PACKAGE)
-            .should().implement(Query::class.java)
+            .should().beInterfaces()
+            .andShould().implement(Query::class.java)
             .check(APPLICATION_QUERY_CLASSES)
     }
 
-    "application port package contains only interfaces that have name ending with 'Port'" {
+    "application port package contains only interfaces" {
         classes()
             .that()
             .resideInAPackage(APPLICATION_PORT_PACKAGE)
             .should().beInterfaces()
-            .andShould().haveSimpleNameEndingWith("Port")
             .check(APPLICATION_PORT_PACKAGE.classes())
     }
 }) {

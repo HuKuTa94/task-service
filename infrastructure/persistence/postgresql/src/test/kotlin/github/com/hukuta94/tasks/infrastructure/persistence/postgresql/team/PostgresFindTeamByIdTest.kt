@@ -1,3 +1,5 @@
+@file:Suppress("VarCouldBeVal", "Reason: test configuration")
+
 package github.com.hukuta94.tasks.infrastructure.persistence.postgresql.team
 
 import github.com.hukuta94.tasks.core.domain.teamId

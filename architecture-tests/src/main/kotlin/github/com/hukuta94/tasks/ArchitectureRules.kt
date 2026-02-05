@@ -29,8 +29,8 @@ infix fun String.onlyContains(classes: Collection<KClass<*>>) {
 
     val base = ArchRuleDefinition.classes()
         .that().resideInAnyPackage(this)
+        .and().areTopLevelClasses()
         .and().areNotEnums()
-        .and().areNotMemberClasses()
         .should()
 
     var rule = base.beAssignableTo(javaClasses.first())
